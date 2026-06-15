@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบบันทึกข้อมูลนักเรียน</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Sarabun', sans-serif; background-color: #f1f5f9; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+
+    <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-2xl border border-slate-100">
+        <div class="text-center mb-8">
+            <h2 class="text-2xl font-bold text-slate-800 mb-2">ฟอร์มบันทึกข้อมูลนักเรียน</h2>
+            <p class="text-sm text-slate-500">ข้อมูลจะถูกส่งไปยัง Google Sheets โดยตรงผ่านเทคนิค JSONP (ไม่ใช้ iframe / ไม่ติด CORS)</p>
+        </div>
+
+        <form id="studentForm" class="space-y-6">
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">คำนำหน้าชื่อ</label>
+                    <select name="prefix" required class="w-full rounded-lg border border-slate-300 px-3 py-2 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="" disabled selected>เลือก...</option>
+                        <option value="เด็กชาย">เด็กชาย</option>
+                        <option value="เด็กหญิง">เด็กหญิง</option>
+                        <option value="นาย">นาย</option>
+                        <option value="นางสาว">นางสาว</option>
+                    </select>
+                </div>
+                <div class="md:col-span-1.5">
+                    <label class="block text-sm font-medium text-slate-700 mb-1">ชื่อ</label>
+                    <input type="text" name="firstName" required placeholder="ชื่อภาษาไทย" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="md:col-span-1.5">
+                    <label class="block text-sm font-medium text-slate-700 mb-1">นามสกุล</label>
+                    <input type="text" name="lastName" required placeholder="นามสกุลภาษาไทย" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">ชั้นมัธยมศึกษาปีที่</label>
+                    <select name="grade" required class="w-full rounded-lg border border-slate-300 px-3 py-2 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="" disabled selected>เลือกชั้นปี...</option>
+                        <option value="1">มัธยมศึกษาปีที่ 1</option>
+                        <option value="2">มัธยมศึกษาปีที่ 2</option>
+                        <option value="3">มัธยมศึกษาปีที่ 3</option>
+                        <option value="4">มัธยมศึกษาปีที่ 4</option>
+                        <option value="5">มัธยมศึกษาปีที่ 5</option>
+                        <option value="6">มัยมศึกษาปีที่ 6</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">ห้อง</label>
+                    <input type="number" name="room" required min="1" placeholder="เช่น 1, 2" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">เลขที่</label>
+                    <input type="number" name="no" required min="1" placeholder="เช่น 5" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">น้ำหนัก (กิโลกรัม)</label>
+                    <input type="number" name="weight" step="0.1" required min="1" placeholder="เช่น 52.4" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">ส่วนสูง (เซนติเมตร)</label>
+                    <input type="number" name="height" step="0.1" required min="1" placeholder="เช่น 160" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+
+            <div class="pt-2">
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg shadow-md transition duration-200">
+                    บันทึกข้อมูล
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // ใส่ URL Web App ของ Google Apps Script ที่คุณDeployไว้ลงตรงนี้
+        const webAppUrl = "https://script.google.com/macros/s/AKfycbyzwTvel41rTw-25-j3aXae9QD3T4pJNfLHyXCfPg0KvisjFioHxy7ftQXjE56E60UF/exec";
+
+        document.getElementById('studentForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // สั่งระงับฟอร์มไม่ให้รีเฟรชหน้าเองตามวิธีดั้งเดิม
+
+            // 1. เรียกป็อปอัป SweetAlert แจ้งสถานะกำลังบันทึกข้อมูลและปิดกั้นหน้าจอกันกดซ้ำ
+            Swal.fire({
+                title: 'กำลังบันทึกข้อมูล...',
+                text: 'ระบบกำลังนำข้อมูลลงระบบสเปรดชีต กรุณารอสักครู่',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            // 2. แตกค่าและรวบรวมค่าจากกล่องฟอร์มทั้งหมดขึ้นมา
+            const dataFromForm = new FormData(this);
+            const queryParams = new URLSearchParams();
+            dataFromForm.forEach((val, key) => {
+                queryParams.append(key, val);
+            });
+
+            // 3. สุ่มเจนเนอเรทชื่อฟังก์ชัน Callback สั่งงานข้ามโดเมน (JSONP Concept)
+            const randomCallback = 'jsonpResponse_' + Math.round(100000 * Math.random());
+            queryParams.append('callback', randomCallback);
+
+            // 4. สร้างแผ่นสคริปต์ <script> ชั่วคราวขึ้นมาส่งข้อมูลพ่วง Query String
+            const tempScriptTag = document.createElement('script');
+            tempScriptTag.src = `${webAppUrl}?${queryParams.toString()}`;
+
+            // 5. ตัวรับคำสั่งปลายทางที่ส่งกลับมาจากเซิร์ฟเวอร์ Google
+            window[randomCallback] = function(backendResponse) {
+                // เคลียร์ระบบความจำ ลบแท็กชั่วคราวออกไป
+                delete window[randomCallback];
+                document.body.removeChild(tempScriptTag);
+
+                // 6. เช็คข้อมูลสถานะที่ได้คืนกลับมา
+                if (backendResponse && backendResponse.status === 'success') {
+                    // แสดงผลแจ้งบันทึกสำเร็จด้วย SweetAlert สีเขียว
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'บันทึกสำเร็จเรียบร้อย!',
+                        text: 'ข้อมูลทั้งหมดถูกเก็บเข้าสู่ Google ชีตแล้ว',
+                        confirmButtonText: 'ตกลง',
+                        confirmButtonColor: '#2563eb'
+                    });
+                    document.getElementById('studentForm').reset(); // เคลียร์ช่องฟอร์มให้ว่าง
+                } else {
+                    // แสดงผลแจ้งเตือนเกิดปัญหาที่ตัวระบบฐานข้อมูล
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ระบบผิดพลาด',
+                        text: backendResponse.message || 'ไม่สามารถทำการบันทึกได้ในขณะนี้',
+                        confirmButtonText: 'รับทราบ',
+                        confirmButtonColor: '#dc2626'
+                    });
+                }
+            };
+
+            // ดักสกัดกรณีลิงก์เซิร์ฟเวอร์ตายหรืออินเทอร์เน็ตขาดการเชื่อมต่อ
+            tempScriptTag.onerror = function() {
+                delete window[randomCallback];
+                document.body.removeChild(tempScriptTag);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'เชื่อมต่อล้มเหลว',
+                    text: 'ตรวจพบปัญหาเน็ตหลุด หรือ URL ของแอปสคริปต์ไม่ถูกต้อง',
+                    confirmButtonText: 'ปิด',
+                    confirmButtonColor: '#dc2626'
+                });
+            };
+
+            // ฝังแท็กคำสั่งลงระบบหน้าเว็บเพื่อเริ่มกระบวนการสตรีมส่งข้อมูล
+            document.body.appendChild(tempScriptTag);
+        });
+    </script>
+</body>
+</html>
